@@ -1,0 +1,41 @@
+@page
+@model QueryStringDemo.Pages.IndexModel
+@{
+    ViewData["Title"] = "Query String Demo";
+}
+
+<h1>Query String Reader</h1>
+
+<p><strong>@Model.Message</strong></p>
+
+<p style="margin-top: 30px; font-size: 0.9em; color: cyan;">
+    Hello Miss Universe.
+</p>
+
+
+
+
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace QueryStringDemo.Pages
+{
+    public class IndexModel : PageModel
+    {
+        public string Message { get; set; } = string.Empty;
+
+        public void OnGet()
+        {
+           
+            string? queryStringValue = Request.QueryString.Value;
+
+            if (string.IsNullOrEmpty(queryStringValue))
+            {
+                Message = "Query String Empty";
+            }
+            else
+            {
+                Message = queryStringValue;   
+            }
+        }
+    }
+}
