@@ -1,0 +1,54 @@
+Index.cshtml.cs
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System;
+
+namespace RazorLabelDemo.Pages
+{
+    public class IndexModel : PageModel
+    {
+        
+        public string Message { get; set; } = "This is the initial text";
+
+        public void OnGet()
+        {
+            
+            Message = "Initial text set on page load (OnGet)";
+        }
+
+       
+        public IActionResult OnPostChangeText()
+        {
+            Message = $"✅ Text changed successfully at {DateTime.Now:HH:mm:ss}";
+            return Page();   
+        }
+    }
+}
+
+
+
+
+
+Index.cshtml
+
+@page
+@using RazorLabelDemo.Pages
+@model IndexModel
+@{
+    ViewData["Title"] = "Label Text Demo";
+}
+
+<h1>Razor Pages - Change Label Text Programmatically</h1>
+
+<form method="post">
+    <div style="margin: 40px;">
+        <label style="font-size: 24px; color: green;">
+            @Model.Message
+        </label>
+    </div>
+    
+    <button type="submit" asp-page-handler="ChangeText">
+        Change Label Text
+    </button>
+</form>
